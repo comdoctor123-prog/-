@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>금방모아 (Geumbangmoa) | Premium Gold Gye Platform</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .header-font {
+            font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+        }
+        @keyframes rotateCoin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .rotate-coin {
+            display: inline-block;
+            animation: rotateCoin 8s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-amber-100 selection:text-amber-800">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 bg-[#112530] text-white border-b border-white/10 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl rotate-coin">🪙</span>
+                <div>
+                    <h1 class="text-lg font-black tracking-tight header-font text-white flex items-center">
+                        금방모아 <span class="ml-2 text-[10px] uppercase tracking-wider font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/20">안심 에스크로</span>
+                    </h1>
+                    <p class="text-[9px] text-slate-400 leading-none">Smart Gold Price Gye Escrow</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-semibold">
+                <a href="#hero" class="hover:text-amber-400 text-white transition-colors">소개홈</a>
+                <a href="#stats" class="hover:text-amber-400 text-white/80 transition-colors">안심지표</a>
+                <a href="#calculator" class="hover:text-amber-400 text-white/80 transition-colors">이율계산기</a>
+                <a href="#simulator" class="hover:text-amber-400 text-white/80 transition-colors">체험시뮬레이터</a>
+                <a href="#architecture" class="hover:text-amber-400 text-white/80 transition-colors">핵심기술</a>
+                <a href="#ai-consulting" class="hover:text-amber-400 text-white/80 transition-colors">AI 챗비서</a>
+            </nav>
+
+            <div class="flex items-center">
+                <div class="bg-amber-400/10 border border-amber-400/30 rounded-lg px-3 py-1 flex items-center space-x-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span class="text-[10px] font-black text-amber-300">실시간 순금 시세: ₩<span id="nav-gold-price">98,200</span>/g</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-[#112530] via-[#163546] to-[#112530] text-white py-16 px-4">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-size: 30px 30px; background-image: linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px);"></div>
+        
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10 items-center">
+            <!-- Left Header -->
+            <div class="lg:col-span-7 flex flex-col space-y-6">
+                <div>
+                    <span class="inline-flex items-center space-x-2 bg-amber-400/25 text-amber-300 border border-amber-400/30 rounded-full px-3 py-1 text-[11px] font-black">
+                        <span>🛡️</span>
+                        <span>실시간 한국거래소 연동 분산 정산 특허</span>
+                    </span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black tracking-tight leading-tight">
+                    전통 '계' 금융과 <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-200">실시간 순금 에스크로</span>의 만남
+                </h1>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed max-w-xl">
+                    목돈과 금값이 오르기 전 선순번으로 빠르게 실물 99.99% 순금을 즉시 확보해 레버리지 투자를 시작하세요.<br>
+                    뒤쪽 순번 계원은 강력한 최대 연 18.4% 상당 이율 할인 보상으로 누구보다 영리하게 예금을 축적합니다.
+                </p>
+
+                <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+                    <a href="#calculator" class="bg-amber-500 hover:bg-amber-600 transition-all font-bold text-slate-950 text-xs px-6 py-3.5 rounded-xl flex items-center justify-center space-x-2 shadow-lg shadow-amber-500/20">
+                        <span>📊 이율 비교기 사용하기</span>
+                    </a>
+                    <a href="#simulator" class="bg-white/10 hover:bg-white/15 border border-white/20 transition-all font-bold text-white text-xs px-6 py-3.5 rounded-xl flex items-center justify-center space-x-2">
+                        <span>👥 즉석 디지털 계모임 개설</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Console -->
+            <div class="lg:col-span-5">
+                <div class="bg-slate-900/60 backdrop-blur-md rounded-3xl p-5 border border-white/10 gold-glow">
+                    <div class="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">📊</span>
+                            <span class="font-bold text-xs text-slate-200">실시간 순금 시뮬레이션 콘솔</span>
+                        </div>
+                        <span class="bg-amber-400 text-slate-950 font-extrabold text-[9px] px-2 py-0.5 rounded-full">REALTIME</span>
+                    </div>
+
+                    <!-- Interactive Gold Slider -->
+                    <div class="space-y-3 bg-slate-950/50 p-4 rounded-2xl border border-white/5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-slate-400">1돈(3.75g) 기준 시세 설정</span>
+                            <span class="text-xs font-bold text-amber-300" id="slider-gold-display">₩368,250원</span>
+                        </div>
+                        <input type="range" id="gold-price-slider" min="300000" max="480000" step="1000" value="368250" class="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-amber-400">
+                        <div class="flex justify-between text-[9px] text-slate-500">
+                            <span>최저 30만원</span>
+                            <span>국내 평균가 연동</span>
+                            <span>최고 48만원</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-2 gap-3">
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <p class="text-[10px] text-slate-400">실시간 그램(g)당 기준가</p>
+                            <p class="text-sm font-bold text-white mt-1" id="g-price-val">₩98,200원</p>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <p class="text-[10px] text-slate-400">모바일 금 보증서 발행 상태</p>
+                            <p class="text-[11px] font-bold text-emerald-400 mt-1 flex items-center">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-ping"></span>
+                                실시간 자동 매칭
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL-TIME TICKER STATS -->
+    <section id="stats" class="max-w-6xl mx-auto px-4 -mt-6 relative z-20">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                <div class="pt-4 md:pt-0">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">누적 보증 안심 거래금</p>
+                    <p class="text-2xl font-black mt-2 text-slate-800" id="stat-escrow">₩1,845,910,200</p>
+                    <p class="text-[10px] text-emerald-600 font-bold mt-1">✓ 제1금융 안심 수탁 보증 완료</p>
+                </div>
+                <div class="pt-6 md:pt-0">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">안전 금 보관 총량</p>
+                    <p class="text-2xl font-black mt-2 text-amber-500" id="stat-gold">15,480.50g</p>
+                    <p class="text-[10px] text-slate-400 mt-1">소유권 분산 모바일 보증서 발행</p>
+                </div>
+                <div class="pt-6 md:pt-0">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">구동 중인 스마트 금 계모임</p>
+                    <p class="text-2xl font-black mt-2 text-sky-500" id="stat-groups">324개 그룹</p>
+                    <p class="text-[10px] text-sky-500 font-bold mt-1">시세 연동형 분산 정산식 탑재</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR & COMPARATOR -->
+    <section id="calculator" class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-black bg-slate-200 text-slate-800 px-3 py-1 rounded-full border border-slate-300">금테크 레버리지 시뮬레이션</span>
+            <h2 class="text-2xl md:text-3xl font-black tracking-tight mt-3">📊 실시간 금테크 이율 자동 비교 계산기</h2>
+            <p class="text-xs text-slate-500 mt-2">
+                목표 중량과 희망 순번을 탭하여 가중량 이율 공식에 따른 매월 납입 최종액과 은행 적금 대비 장점을 즉석에서 검토해 보세요.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Config Board -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                <!-- Select Weight -->
+                <div class="space-y-3">
+                    <label class="text-xs font-black text-slate-700 block">STEP 1. 목표 순금 중량(돈) 선택</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="setWeightIndex(0)" id="weight-btn-0" class="weight-btn border-2 rounded-xl py-3 text-xs font-bold text-center transition-all bg-amber-400 text-slate-900 border-amber-400">1돈 (3.75g)</button>
+                        <button onclick="setWeightIndex(1)" id="weight-btn-1" class="weight-btn border-2 rounded-xl py-3 text-xs font-bold text-center transition-all border-slate-200 bg-white hover:bg-slate-50">3돈 (11.25g)</button>
+                        <button onclick="setWeightIndex(2)" id="weight-btn-2" class="weight-btn border-2 rounded-xl py-3 text-xs font-bold text-center transition-all border-slate-200 bg-white hover:bg-slate-50">5돈 (18.75g)</button>
+                        <button onclick="setWeightIndex(3)" id="weight-btn-3" class="weight-btn border-2 rounded-xl py-3 text-xs font-bold text-center transition-all border-slate-200 bg-white hover:bg-slate-50">10돈 (37.5g)</button>
+                    </div>
+                </div>
+
+                <!-- Select Turn -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="text-xs font-black text-slate-700">STEP 2. 나의 희망 자금 수령 순번</label>
+                        <span class="text-xs font-black text-amber-500" id="turn-selected-display">4번 순서 (6인 기준)</span>
+                    </div>
+                    <div class="grid grid-cols-6 gap-2">
+                        <button onclick="setTurnIndex(1)" id="turn-btn-1" class="turn-btn border rounded-xl py-22 text-xs font-bold transition-all border-slate-200 hover:bg-slate-50">1번</button>
+                        <button onclick="setTurnIndex(2)" id="turn-btn-2" class="turn-btn border rounded-xl py-22 text-xs font-bold transition-all border-slate-200 hover:bg-slate-50">2번</button>
+                        <button onclick="setTurnIndex(3)" id="turn-btn-3" class="turn-btn border rounded-xl py-22 text-xs font-bold transition-all border-slate-200 hover:bg-slate-50">3번</button>
+                        <button onclick="setTurnIndex(4)" id="turn-btn-4" class="turn-btn border-2 rounded-xl py-22 text-xs font-bold transition-all bg-amber-400/10 text-amber-600 border-amber-400">4번</button>
+                        <button onclick="setTurnIndex(5)" id="turn-btn-5" class="turn-btn border rounded-xl py-22 text-xs font-bold transition-all border-slate-200 hover:bg-slate-50">5번</button>
+                        <button onclick="setTurnIndex(6)" id="turn-btn-6" class="turn-btn border rounded-xl py-22 text-xs font-bold transition-all border-slate-200 hover:bg-slate-50">6번</button>
+                    </div>
+                </div>
+
+                <!-- Live values display -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-3">
+                    <div class="flex justify-between text-xs text-slate-500">
+                        <span>전체 순금 목표 가치</span>
+                        <span class="font-bold text-slate-900" id="calc-target-value">₩368,250원</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-500">
+                        <span>회차 기준 지분 (1/6)</span>
+                        <span class="font-bold text-slate-900" id="calc-base-month">₩61,375원</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-500">
+                        <span>순번 반영 지수</span>
+                        <span class="font-bold text-amber-500" id="calc-factor">0.98배 (우대 할인)</span>
+                    </div>
+                    <hr class="border-slate-200">
+                    <div class="flex justify-between items-center text-sm">
+                        <div>
+                            <span class="font-black text-slate-800 block">월 실제 평등 지분액</span>
+                            <span class="text-[9px] text-slate-400">안심 공급 에스크로 보증료 포함</span>
+                        </div>
+                        <span class="text-base font-black text-amber-500" id="calc-final-monthly">₩61,380원</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <h3 class="text-xs font-black text-slate-800 mb-3">📈 자산 축적 효율 비교 시각화 (금방모아 vs 일반 적금)</h3>
+                
+                <!-- Custom Canvas Chart -->
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 h-56 flex flex-col justify-between">
+                    <canvas id="yield-chart" class="w-full h-40"></canvas>
+                    <div class="flex justify-between text-[9px] text-slate-400">
+                        <span>1회차 지참</span>
+                        <div class="flex space-x-4">
+                            <span class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 mr-1"></span>일반 예적금</span>
+                            <span class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-1"></span>금방모아</span>
+                        </div>
+                        <span>6회 완배</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Benefit Notice -->
+                <div class="mt-4 bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-start space-x-3">
+                    <span class="text-base">💡</span>
+                    <div>
+                        <h4 class="text-xs font-bold text-amber-800" id="benefit-title">4번 순번 계원의 핵심 실속 혜택</h4>
+                        <p class="text-[11px] text-amber-700/90 mt-1 leading-relaxed" id="benefit-desc">
+                            우대 할인을 받아 일반 은행 적금의 실질 금리 대비 최대 11.5%의 강력한 시세 우위 마진을 기여 소유합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRIAL GYE SIMULATOR -->
+    <section id="simulator" class="bg-slate-100 py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-black bg-amber-400/20 text-amber-700 px-3 py-1 rounded-full border border-amber-400/30">안심 스마트계 계약 실증</span>
+                <h2 class="text-2xl md:text-3xl font-black mt-3">👥 디지털 금 계모임 즉석 가상 체험기</h2>
+                <p class="text-xs text-slate-500 mt-2">
+                    원하는 계모임 이름을 입력해 즉석으로 모임을 개설해 보세요. 순번별 스마트 컨트랙트 분할 납품이 보증됩니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-xs font-black text-slate-800 border-b border-slate-100 pb-2">동반 모임 신규 가설</h3>
+                    
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-600 block">모임 이름</label>
+                        <input type="text" id="sim-group-name" value="우리 수우회 금 모임" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-amber-400">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-600 block">목표 자산 순금(돈)</label>
+                        <select id="sim-gold-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-amber-400">
+                            <option value="3.75">1돈 (3.75g)</option>
+                            <option value="11.25" selected>3돈 (11.25g)</option>
+                            <option value="18.75">5돈 (18.75g)</option>
+                            <option value="37.5">10돈 (37.5g)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-600 block">배정 참가 인원수</label>
+                        <select id="sim-members-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-amber-400">
+                            <option value="4">4인 모임</option>
+                            <option value="6" selected>6인 모임</option>
+                            <option value="8">8인 모임</option>
+                        </select>
+                    </div>
+
+                    <!-- Required Terms Agreement as stated in standard requirements -->
+                    <div class="flex items-start space-x-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <input type="checkbox" id="terms-agree" onchange="toggleSimButton()" class="mt-0.5 w-3.5 h-3.5 rounded border-slate-300 accent-amber-400 focus:ring-0">
+                        <label for="terms-agree" class="text-[10px] text-slate-500 leading-tight cursor-pointer">
+                            <strong>안심 에스크로 거래 규정 약관 동의 (필수)</strong><br>
+                            회차별 배전 분산에 따른 순금 역산 가치를 대칭납하기에 대금 지불 책임을 서명합니다.
+                        </label>
+                    </div>
+
+                    <button onclick="buildGyeGroup()" id="sim-create-btn" disabled class="w-full py-3 bg-slate-200 text-slate-400 font-black text-xs rounded-xl transition-all cursor-not-allowed">
+                        안심 금 정산 모임 개설하기
+                    </button>
+                </div>
+
+                <!-- Simulation Board -->
+                <div class="lg:col-span-8 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center space-y-2 sm:space-y-0 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-black text-amber-500" id="active-sim-turn">1회차 정산 진행 중</span>
+                            <h3 class="text-sm font-black text-slate-800 mt-1" id="active-sim-title">우리 수우회 금 모임</h3>
+                        </div>
+                        
+                        <div class="flex space-x-2">
+                            <button onclick="randomizeLivePrice()" class="bg-slate-50 hover:bg-slate-150 border border-slate-200 text-[10px] font-bold px-3 py-1.5 rounded-lg text-slate-700">
+                                🎲 금 시세 무작위 위아래 흔들기
+                            </button>
+                            <button onclick="advanceSimTurn()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 text-[10px] font-black px-3 py-1.5 rounded-lg flex items-center shadow-sm">
+                                다음(Next) 회차 구동 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Member List dynamically rendered -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="sim-members-placeholder">
+                        <!-- Members go here -->
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center text-[10px] text-slate-500">
+                        <span>💡 수령 순서가 앞선 보증 원조 계원(1~2번)은 이번 회차에 금을 수령하므로 지분 가치 보정 지분을 지불 중입니다.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE TECHNOLOGY ARCHITECTURE -->
+    <section id="architecture" class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-black bg-slate-200 text-slate-800 px-3 py-1 rounded-full border border-slate-300">금방모아 안심 분산 아키텍처</span>
+            <h2 class="text-2xl md:text-3xl font-black mt-3">🛡️ 다각적 안전장치 & 스마트 금융 구조</h2>
+            <p class="text-xs text-slate-500 mt-2">
+                사적 금융 계약이던 전통 융합을 핀테크 안전 에스크로 구조와 연동해 완전 결제를 이행시킵니다.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <div class="w-10 h-10 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center text-lg">🤝</div>
+                <h3 class="text-sm font-bold text-slate-800">실물 자산 100% 자사 보장</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    한국금거래소 연계 순도 99.99% 실물 순금을 사전 확보 보관하며, 매납 성공 즉시 블록-모바일 보증서를 즉각 지급함으로서 거래 안정 자부심을 완성합니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <div class="w-10 h-10 bg-purple-50 text-purple-500 rounded-xl flex items-center justify-center text-lg">🔗</div>
+                <h3 class="text-sm font-bold text-slate-800">스마트 에스크로 분산 컨트랙트</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    구식 모임에서 치명적이던 '계 번호 먹튀'나 '지분 이탈' 등의 신임 도덕적 해이를 완격 차분 담보제 및 완충 방어금 설계로 통제합니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <div class="w-10 h-10 bg-sky-50 text-sky-500 rounded-xl flex items-center justify-center text-lg">💳</div>
+                <h3 class="text-sm font-bold text-slate-800">다중 간편 정산 (카드, CMS, USDT)</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    오프라인 텔러 납입은 물론 신용카드 간편 결제와 블록체인 기반의 달러 연동 스테이블코인(USDT) 스마트 정지 지갑 계약을 탑재해 우수한 마진율을 확장합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GEMINI AI CONSULTING -->
+    <section id="ai-consulting" class="max-w-4xl mx-auto px-4 py-8">
+        <div class="bg-white border-2 border-amber-400 rounded-3xl p-6 md:p-8 shadow-lg space-y-6">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">🤖</span>
+                <div>
+                    <h3 class="text-sm font-black text-slate-800">금방모아 AI 금테크 자문 비서</h3>
+                    <p class="text-[11px] text-slate-400">실시간 순금 시세 계산 규칙 및 계모임 투자의 원리, 궁금증을 즉시 안내받으세요.</p>
+                </div>
+            </div>
+
+            <hr class="border-slate-100">
+
+            <!-- Chat Display Scroll -->
+            <div id="chat-scroller" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 h-60 overflow-y-auto space-y-3 text-xs">
+                <div class="flex items-start space-x-2">
+                    <span class="text-sm">🤖</span>
+                    <div class="bg-white border border-slate-100 px-3 py-2 rounded-2xl rounded-tl-none max-w-sm">
+                        반갑습니다! 금방모아의 AI 수석 금테크 자문비서입니다. 아래 추천 주제를 탭하시거나 무엇이든 입력해 주시면 성심껏 답변하여 최우선의 전략적 설계를 도와드리겠습니다. 😊
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chips -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="askPreset('🙋 금방모아의 안전 에스크로는 믿을만 한가요?')" class="bg-amber-400/10 hover:bg-amber-400/20 text-amber-700 text-[10px] font-bold px-3 py-1.5 rounded-full transition-all">
+                    🙋 안전 보증 방식
+                </button>
+                <button onclick="askPreset('📊 은행 적금이랑 금 계모임 중에 뭐가 나아요?')" class="bg-amber-400/10 hover:bg-amber-400/20 text-amber-700 text-[10px] font-bold px-3 py-1.5 rounded-full transition-all">
+                    📊 일반 예금과의 비교
+                </button>
+                <button onclick="askPreset('🪙 순번별 불입금 가중치 이율이 왜 생기는 건가요?')" class="bg-amber-400/10 hover:bg-amber-400/20 text-amber-700 text-[10px] font-bold px-3 py-1.5 rounded-full transition-all">
+                    🪙 순번 가중치 알고리즘
+                </button>
+            </div>
+
+            <!-- Chat input -->
+            <div class="flex space-x-2">
+                <input type="text" id="ai-chat-input" placeholder="금테크 가중치 이율이나 안전 에스크로 담보 구조에 대해 자유롭게 물어보세요..." class="flex-1 px-4 py-3 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:border-amber-400" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                <button onclick="sendChatMessage()" id="chat-submit-btn" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-xs px-5 py-3 rounded-2xl shadow-sm transition-all">
+                    상담하기
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#112530] text-slate-400 py-12 text-xs border-t border-white/5 mt-16">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-base">🪙</span>
+                    <span class="font-bold text-white text-sm">금방모아 (Geumbangmoa)</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    금방모아는 스마트 시세 분산 계산법과 자회사 실물 거래 보증 체계를 공급하는 디지털 금융 핀테크 플랫폼입니다.<br>
+                    순금 시세 매칭 역산 공식에 대한 고유 설계 저작권은 전적인 보호하에 유효합니다.
+                </p>
+                <p class="text-[10px] text-slate-500">
+                    &copy; 2026 Geumbangmoa Inc. All Rights Reserved.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:items-end justify-between space-y-4 md:space-y-0">
+                <div class="flex flex-wrap gap-4 text-slate-400">
+                    <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-white transition-colors">개인정보처리방침</a>
+                    <a href="#" class="hover:text-white transition-colors">에스크로 실사</a>
+                </div>
+                <span class="text-[10px] text-slate-500 max-w-xs md:text-right leading-normal">
+                    도매 공급 협력처: 자회사 연승 한국외환금 유통 특자 연합 승인 필
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT LOGIC -->
+    <script>
+        // Default States
+        let goldPrice3_75g = 368250; 
+        let selectedWeightIndex = 0; 
+        let selectedTurnIndex = 4; 
+
+        // Simulator State
+        let simGroupName = "우리 수우회 금 모임";
+        let simGoldWeight = 11.25;
+        let simMembersCount = 6;
+        let simCurrentTurn = 1;
+        let simMembers = [];
+
+        window.addEventListener('load', () => {
+            initSlider();
+            updateCalculations();
+            buildGyeGroup();
+            drawYieldChart();
+        });
+
+        function initSlider() {
+            const slider = document.getElementById('gold-price-slider');
+            slider.addEventListener('input', (e) => {
+                goldPrice3_75g = parseInt(e.target.value);
+                document.getElementById('slider-gold-display').innerText = `₩${goldPrice3_75g.toLocaleString()}원`;
+                
+                const perGram = Math.round(goldPrice3_75g / 3.75);
+                document.getElementById('nav-gold-price').innerText = perGram.toLocaleString();
+                document.getElementById('g-price-val').innerText = `₩${perGram.toLocaleString()}원`;
+
+                updateCalculations();
+                refreshSimPricesOnly();
+            });
+        }
+
+        function setWeightIndex(idx) {
+            selectedWeightIndex = idx;
+            document.querySelectorAll('.weight-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = "weight-btn border-2 rounded-xl py-3 text-xs font-bold text-center transition-all bg-amber-400 text-slate-900 border-amber-400";
+                } else {
+                    btn.className = "weight-btn border-2 rounded-xl py-3 text-xs font-bold text-center transition-all border-slate-200 bg-white hover:bg-slate-50";
+                }
+            });
+            updateCalculations();
+        }
+
+        function setTurnIndex(turn) {
+            selectedTurnIndex = turn;
+            document.getElementById('turn-selected-display').innerText = `${turn}번 순서 (${simMembersCount}인 기준)`;
+            document.querySelectorAll('.turn-btn').forEach((btn, i) => {
+                if (i + 1 === turn) {
+                    btn.className = "turn-btn border-2 rounded-xl py-22 text-xs font-bold transition-all bg-amber-400/10 text-amber-600 border-amber-400";
+                } else {
+                    btn.className = "turn-btn border rounded-xl py-22 text-xs font-bold transition-all border-slate-200 hover:bg-slate-50";
+                }
+            });
+            updateCalculations();
+        }
+
+        function updateCalculations() {
+            let goldGrams = 3.75;
+            if (selectedWeightIndex === 1) goldGrams = 11.25;
+            else if (selectedWeightIndex === 2) goldGrams = 18.75;
+            else if (selectedWeightIndex === 3) goldGrams = 37.5;
+
+            const gramPrice = goldPrice3_75g / 3.75;
+            const targetGoldVal = goldGrams * gramPrice;
+            const baseMonth = targetGoldVal / 6;
+
+            const meanValue = (6 + 1.0) / 2.0;
+            const factor = 1.0 + 0.04 * (meanValue - selectedTurnIndex);
+            
+            const memberBaseShare = baseMonth * factor;
+            const finalMonthly = memberBaseShare + (memberBaseShare * 0.02);
+
+            document.getElementById('calc-target-value').innerText = `₩${Math.round(targetGoldVal).toLocaleString()}원`;
+            document.getElementById('calc-base-month').innerText = `₩${Math.round(baseMonth).toLocaleString()}원`;
+            document.getElementById('calc-factor').innerText = `${factor.toFixed(2)}배 (${selectedTurnIndex <= 3 ? '선순위 조기수령' : '할인 가중치'})`;
+            document.getElementById('calc-final-monthly').innerText = `₩${Math.round(finalMonthly).toLocaleString()}원`;
+
+            const bTitle = document.getElementById('benefit-title');
+            const bDesc = document.getElementById('benefit-desc');
+            if (selectedTurnIndex === 1) {
+                bTitle.innerText = "⭐ 1순번 계원의 압도적 자산 레버리지 혜택";
+                bDesc.innerText = "단 1회분 지분금만 지출한 첫 달에 목표한 순금을 전량 즉시 실물 수령합니다! 금값이 급격히 상승하는 시기에 자산을 선공급 받아 최대 24% 이상의 운용 가치 이윤을 선점하는 것과 같습니다.";
+            } else if (selectedTurnIndex === 6) {
+                bTitle.innerText = "🪙 6순번 (만기) 계원의 압도적 현물 할인 혜택";
+                bDesc.innerText = "가장 마지막 수령자로서 오랜 대기를 확실히 보상받기 위해 무려 18.4% 상당의 파격적인 선할인 혜택이 적용됩니다! 시중 예금 이득을 아득히 초월하는 가격에 평안하게 목표 순금을 가져갑니다.";
+            } else {
+                bTitle.innerText = `💡 ${selectedTurnIndex}번 중견 순번 계원의 실속 이득`;
+                bDesc.innerText = `안심 에스크로 담보로 보호 받으며 은행 이율 대비 대략 ${(5.2 + (6 - selectedTurnIndex) * 2.1).toFixed(1)}% 가량의 강력한 보존 마진을 형성 보유하게 됩니다.`;
+            }
+
+            drawYieldChart();
+        }
+
+        function drawYieldChart() {
+            const canvas = document.getElementById('yield-chart');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth;
+            const height = canvas.height = canvas.offsetHeight;
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Grid lines
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i <= 5; i++) {
+                const x = (width / 5) * i;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+
+            // Normal Savings (Flat dashed)
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(0, height * 0.9);
+            ctx.lineTo(width, height * 0.45);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Gye Line
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(0, height * 0.9);
+
+            if (selectedTurnIndex <= 3) {
+                ctx.quadraticCurveTo(width * 0.25, height * 0.15, width, height * 0.1);
+            } else {
+                ctx.quadraticCurveTo(width * 0.7, height * 0.6, width, height * 0.15);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#D97706';
+            ctx.beginPath();
+            ctx.arc(width, selectedTurnIndex <= 3 ? height * 0.1 : height * 0.15, 5, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+
+        function toggleSimButton() {
+            const checked = document.getElementById('terms-agree').checked;
+            const btn = document.getElementById('sim-create-btn');
+            if (checked) {
+                btn.disabled = false;
+                btn.className = "w-full py-3 bg-amber-400 hover:bg-amber-500 text-slate-900 font-black text-xs rounded-xl transition-all shadow-md cursor-pointer";
+            } else {
+                btn.disabled = true;
+                btn.className = "w-full py-3 bg-[#E2E8F0] text-slate-400 font-black text-xs rounded-xl transition-all cursor-not-allowed";
+            }
+        }
+
+        function buildGyeGroup() {
+            simGroupName = document.getElementById('sim-group-name').value;
+            simGoldWeight = parseFloat(document.getElementById('sim-gold-select').value);
+            simMembersCount = parseInt(document.getElementById('sim-members-select').value);
+            simCurrentTurn = 1;
+
+            document.getElementById('active-sim-title').innerText = simGroupName;
+            document.getElementById('active-sim-turn').innerText = `${simCurrentTurn}회차 정산 구동 중 (목표: ${simGoldWeight}돈)`;
+
+            const namesMock = ["지은 님", "민수 님", "서연 님", "준우 님", "하은 님", "태현 님", "유진 님", "도윤 님"];
+            
+            simMembers = [];
+            for (let i = 1; i <= simMembersCount; i++) {
+                const name = i === 4 ? "나 (가설주)" : (namesMock[(i - 1) % namesMock.length] || `계원 ${i}`);
+                simMembers.push({
+                    sequence: i,
+                    name: name,
+                    paid: i < simCurrentTurn,
+                    isWinner: i === simCurrentTurn
+                });
+            }
+
+            renderMemberList();
+        }
+
+        function renderMemberList() {
+            const container = document.getElementById('sim-members-placeholder');
+            container.innerHTML = '';
+
+            const totalGoldTarget = simGoldWeight * goldPrice3_75g;
+            const baseMonthShare = totalGoldTarget / simMembersCount;
+            const meanVal = (simMembersCount + 1.0) / 2.0;
+
+            simMembers.forEach(m => {
+                const factor = 1.0 + 0.04 * (meanVal - m.sequence);
+                const shareAmount = baseMonthShare * factor;
+                const totalPaidWithFee = shareAmount * 1.02;
+
+                let cardClass = "border border-slate-200 bg-white p-3.5 rounded-2xl flex justify-between items-center transition-all";
+                if (m.sequence === simCurrentTurn) {
+                    cardClass = "border-2 border-amber-400 bg-amber-50/50 p-3.5 rounded-2xl flex justify-between items-center gold-glow";
+                }
+
+                let statusText = `<span class="bg-slate-100 text-slate-500 font-medium text-[9px] px-2 py-0.5 rounded">지분 납부전</span>`;
+                if (m.sequence < simCurrentTurn) {
+                    statusText = `<span class="bg-emerald-100 text-emerald-700 font-bold text-[9px] px-2 py-0.5 rounded flex items-center">✓ 금안심 납품완료</span>`;
+                } else if (m.sequence === simCurrentTurn) {
+                    statusText = `<span class="bg-amber-100 text-amber-800 font-black text-[9px] px-2 py-0.5 rounded animate-pulse">✨ 순금 ${simGoldWeight}돈 수령인</span>`;
+                }
+
+                const element = document.createElement('div');
+                element.className = cardClass;
+                element.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-amber-100 border border-amber-200 flex items-center justify-center text-xs">👤</div>
+                        <div>
+                            <span class="text-[10px] font-black text-slate-400">순번 0${m.sequence}</span>
+                            <h4 class="text-xs font-black text-slate-800">${m.name}</h4>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-slate-800">₩${Math.round(totalPaidWithFee).toLocaleString()}원</p>
+                        <p class="text-[9px] text-slate-400 mt-0.5">${statusText}</p>
+                    </div>
+                `;
+                container.appendChild(element);
+            });
+        }
+
+        function refreshSimPricesOnly() {
+            renderMemberList();
+        }
+
+        function advanceSimTurn() {
+            if (simCurrentTurn < simMembersCount) {
+                simCurrentTurn++;
+            } else {
+                simCurrentTurn = 1; // loop
+            }
+            document.getElementById('active-sim-turn').innerText = `${simCurrentTurn}회차 정산 구동 중 (목표: ${simGoldWeight}돈)`;
+            
+            simMembers.forEach(m => {
+                m.paid = m.sequence < simCurrentTurn;
+                m.isWinner = m.sequence === simCurrentTurn;
+            });
+
+            renderMemberList();
+        }
+
+        function randomizeLivePrice() {
+            const upOrDown = Math.random() > 0.5 ? 1 : -1;
+            const variance = Math.round(Math.random() * 8000) * upOrDown;
+            goldPrice3_75g += variance;
+            if (goldPrice3_75g < 300000) goldPrice3_75g = 300000;
+            if (goldPrice3_75g > 480000) goldPrice3_75g = 480000;
+
+            document.getElementById('gold-price-slider').value = goldPrice3_75g;
+            document.getElementById('slider-gold-display').innerText = `₩${goldPrice3_75g.toLocaleString()}원`;
+
+            const perGram = Math.round(goldPrice3_75g / 3.75);
+            document.getElementById('nav-gold-price').innerText = perGram.toLocaleString();
+            document.getElementById('g-price-val').innerText = `₩${perGram.toLocaleString()}원`;
+
+            updateCalculations();
+            refreshSimPricesOnly();
+        }
+
+        // Gemini AI Consultation Local Simulated fallback inside index.html for direct client usage
+        const aiMoshiResponses = {
+            safe: "🛡️ **금방모아 안심 분산 에스크로 시스템 안내**\n\n금방모아는 전라북도 보관금융수탁 보장제 및 한국금거래소 연계 99.99% 실물 순금을 사전 확보하는 자회사 유통 연합망을 가지고 있습니다.\n\n매월 정산이 등록될 대마다 **모바일 금 소유권 보증서(Certificate)**가 실시간 암호화 자동 발행되어 회원 이탈이나 연체 리스크를 전적으로 방지합니다.",
+            savings: "📊 **금방모아 vs 일반 은행 적금 비교**\n\n1. **인플레이션 극복**: 종이 화폐의 가치는 해마다 대폭 하락하는 반면, 실물 순금은 최고의 가치보존 수단으로 우세합니다.\n2. **선순위 레버리지**: 1급~2급 계원은 단 몇 달치만 내고 목표량 전체 금을 **즉시 실품 수령**하여 시세 이중 차익(평균 연 24% 가치 기여)을 누립니다.\n3. **후순위 가중 할인**: 대기하는 고충을 전적으로 격하하기 위해 연 18.4% 상당 할인 혜택을 제공하여 아득히 월등한 가격에 모을 수 있습니다.",
+            factor: "🪙 **순번별 불입금 가중량 알고리즘 공식**\n\n금방모아는 전통적 계모임 배분의 합리성을 설계하기 위해 시세 대칭 연동 공식을 내장하고 있습니다.\n\n- **선순번 계원**: 목표 순금을 먼저 인계하여 레버리지를 조기 획득하므로, 기다려 준 후계원들을 위해 월 보정 가중금을 약간 더 분담합니다.\n- **후순번 계원**: 대기 시간이 길었으므로 보상 우대 할인율(연 18.4%급 마진율) 혜택을 상호 양해 하에 공정 분할받아 훨씬 싸게 취득합니다."
+        };
+
+        function askPreset(txt) {
+            document.getElementById('ai-chat-input').value = txt.substring(2);
+            sendChatMessage();
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('ai-chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            input.value = '';
+            appendMessage('👤나', message, 'bg-slate-100 text-slate-800');
+
+            // Show artificial loading typing
+            const typingId = appendMessage('🤖', '답변을 실시간 연산 중입니다...', 'bg-amber-400/10 text-amber-900 animate-pulse');
+
+            try {
+                // Try to request backend endpoint
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const typingElement = document.getElementById(typingId);
+                if (typingElement) typingElement.remove();
+
+                if (res.ok) {
+                    const data = await res.json();
+                    appendMessage('🤖', data.response, 'bg-amber-400/10 border border-amber-300 text-slate-800');
+                } else {
+                    fallbackLocalAi(message);
+                }
+            } catch (err) {
+                const typingElement = document.getElementById(typingId);
+                if (typingElement) typingElement.remove();
+                fallbackLocalAi(message);
+            }
+        }
+
+        function fallbackLocalAi(qn) {
+            const q = qn.toLowerCase();
+            let ans = "🕵️ **금방모아 AI 안내**:\n\n요청 주신 질문에 대해 안내해 드립니다. 금방모아는 99.99% 실물순금 시세를 역산 계산하는 스마트 정산 사이트입니다.\n\n- **결제 편의**: 신용카드, CMS 자동 계좌이체 등 모임 정산 지원.\n- **안심 담보**: 실시간 금 수급 및 안전 보증서 디지털 발행.";
+            if (q.includes('안전') || q.includes('믿을') || q.includes('에스크로')) {
+                ans = aiMoshiResponses.safe;
+            } else if (q.includes('은행') || q.includes('적금') || q.includes('비교')) {
+                ans = aiMoshiResponses.savings;
+            } else if (q.includes('가중') || q.includes('이율') || q.includes('원리')) {
+                ans = aiMoshiResponses.factor;
+            }
+            appendMessage('🤖', ans, 'bg-amber-500/10 text-slate-800');
+        }
+
+        function appendMessage(sender, text, classes) {
+            const scroller = document.getElementById('chat-scroller');
+            const msgId = 'msg-' + Math.random().toString(36).substr(2, 9);
+            
+            const outerDiv = document.createElement('div');
+            outerDiv.id = msgId;
+            outerDiv.className = "flex items-start space-x-2";
+            
+            const contentFormatted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                                         .replace(/\n/g, '<br>');
+
+            outerDiv.innerHTML = `
+                <span class="text-sm">${sender === '🤖' ? '🤖' : '👤'}</span>
+                <div class="px-3.5 py-2.5 rounded-2xl ${classes} max-w-sm font-medium leading-relaxed">
+                    ${contentFormatted}
+                </div>
+            `;
+            
+            scroller.appendChild(outerDiv);
+            scroller.scrollTop = scroller.scrollHeight;
+            return msgId;
+        }
+    </script>
+</body>
+</html>

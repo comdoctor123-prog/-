@@ -1,0 +1,14 @@
+{
+  "name": "geumbangmoa-homepage",
+  "version": "1.0.0",
+  "description": "금방모아 Premium Web Homepage with Real-time Gold Price Gye Simulator and Gemini AI Consulting Assistant",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5"
+  }
+}
